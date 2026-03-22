@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Distance Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #f5f5f5;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>KM ↔ Miles Converter</h2>
+
+    <input type="number" id="inputValue" placeholder="Enter value">
+
+    <select id="conversionType">
+      <option value="kmToMi">Kilometers → Miles</option>
+      <option value="miToKm">Miles → Kilometers</option>
+    </select>
+
+    <button onclick="convert()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convert() {
+      let value = document.getElementById("inputValue").value;
+      let type = document.getElementById("conversionType").value;
+      let result;
+
+      if (type === "kmToMi") {
+        result = value * 0.621371;
+        document.getElementById("result").innerText =
+          value + " km = " + result.toFixed(2) + " miles";
+      } else {
+        result = value * 1.60934;
+        document.getElementById("result").innerText =
+          value + " miles = " + result.toFixed(2) + " km";
+      }
+    }
+  </script>
+
+</body>
+</html>
